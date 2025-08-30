@@ -8,7 +8,7 @@ if you want to view the source, please visit the github repository of this plugi
 */
 `;
 
-const outDir = "dist/obsidian-file-tree-generator";
+const outDir = "dist/filetree-text-generator";
 
 async function buildPlugin() {
   await esbuild.build({

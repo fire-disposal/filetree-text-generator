@@ -1,11 +1,13 @@
-# File Tree Generator for Obsidian
+[English Version](README.en.md)
 
-一个用于生成当前库文件树结构的 Obsidian 插件，支持多种格式输出，便于知识管理与结构分析。
+# Filetree Text Generator
+
+一个用于生成当前工作区文件树结构的插件，支持多种格式输出，便于知识管理与结构分析。
 
 ## 功能亮点
 
 - 🗂️ 扫描整个库的文件夹与文件结构
-- 🚫 自动忽略 `.obsidian` 文件夹
+- 🚫 自动忽略隐藏文件夹
 - 📝 支持多种输出格式：
   - 嵌套 YAML 格式
   - 缩进树形文本
@@ -19,35 +21,6 @@
 - 🌐 支持中英文界面
 - 🛠️ 设置面板可选多种输出样式与参数
 - 📋 一键复制文件树到剪贴板
-
-## 安装方法
-
-### 开发版安装
-
-1. 将所有文件复制到您的插件目录：
-   ```
-   <vault>/.obsidian/plugins/file-tree-generator/
-   ```
-2. 确保目录包含以下文件：
-   - `main.ts` 主插件文件
-   - `manifest.json` 插件清单
-   - `styles.css` 样式文件（可选）
-   - `package.json` 依赖配置
-   - `esbuild.js` 构建配置
-   - `locales/zh.json` 中文语言包
-   - `locales/en.json` 英文语言包
-
-3. 安装依赖：
-   ```bash
-   npm install
-   ```
-
-4. 构建插件：
-   ```bash
-   npm run build
-   ```
-
-5. 在 Obsidian 设置 → 第三方插件中启用 File Tree Generator
 
 ## 使用说明
 
@@ -128,7 +101,7 @@ plugin-directory/
 
 ## 更新日志
 
-### v1.0.0
+### 1.0.0
 - 初始版本发布
 - 支持多种输出格式
 - 可配置输出路径

@@ -1,8 +1,8 @@
 {
   "type": "module",
-  "name": "obsidian-file-tree-generator",
+  "name": "filetree-text-generator",
   "version": "1.0.0",
-  "description": "Obsidian plugin to generate file tree structure in YAML format",
+  "description": "A plugin to generate file tree structure in YAML and other formats.",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.js",
@@ -10,12 +10,11 @@
     "build-with-check": "tsc -noEmit -skipLibCheck && npm run build"
   },
   "keywords": [
-    "obsidian",
     "plugin",
     "file-tree",
     "yaml"
   ],
-  "author": "Your Name",
+  "author": "Firedisposal",
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^24.3.0",

@@ -7,7 +7,7 @@ on:
 
 env:
   PLUGIN_NAME: file-tree-generator
-  BUILD_DIR: dist/obsidian-file-tree-generator
+  BUILD_DIR: dist/filetree-text-generator
 
 jobs:
   build:
