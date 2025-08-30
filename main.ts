@@ -113,8 +113,8 @@ export default class FileTreePlugin extends Plugin {
 
         const outputPath = this.settings.outputPath;
         for (const child of children) {
-            // 忽略 .obsidian 文件夹
-            if (child.name === '.obsidian') continue;
+            const configDirName = this.app.vault.configDir;
+            if (child.name === configDirName) continue;
             // 排除地图文件自身
             if (this.settings.excludeSelf && child instanceof TFile && child.path === outputPath) continue;
 
@@ -426,21 +426,20 @@ class FileTreeSettingTab extends PluginSettingTab {
         containerEl.createEl('h3', { text: t('usage') });
 
         const usageEl = containerEl.createEl('div');
-        usageEl.innerHTML = `
-			<ul>
-				<li><strong>${t('nestedYaml')}</strong>: ${t('usageNestedYaml')}</li>
-				<li><strong>${t('indented')}</strong>: ${t('usageIndented')}</li>
-				<li><strong>${t('indentedIcon')}</strong>: ${t('usageIndentedIcon')}</li>
-				<li><strong>${t('compactJson')}</strong>: ${t('usageCompactJson')}</li>
-				<li><strong>${t('sExpr')}</strong>: ${t('usageSExpr')}</li>
-				<li><strong>${t('flatPath')}</strong>: ${t('usageFlatPath')}</li>
-			</ul>
-			<p><strong>${t('trigger')}</strong>:</p>
-			<ul>
-				<li>${t('triggerRibbon')}</li>
-				<li>${t('triggerCommand')}</li>
-			</ul>
-		`;
+        // 使用 Obsidian DOM API 构建内容
+        const list = usageEl.createEl('ul');
+        list.createEl('li', { text: `${t('nestedYaml')}: ${t('usageNestedYaml')}` });
+        list.createEl('li', { text: `${t('indented')}: ${t('usageIndented')}` });
+        list.createEl('li', { text: `${t('indentedIcon')}: ${t('usageIndentedIcon')}` });
+        list.createEl('li', { text: `${t('compactJson')}: ${t('usageCompactJson')}` });
+        list.createEl('li', { text: `${t('sExpr')}: ${t('usageSExpr')}` });
+        list.createEl('li', { text: `${t('flatPath')}: ${t('usageFlatPath')}` });
+
+        usageEl.createEl('p', { text: t('trigger') });
+
+        const triggerList = usageEl.createEl('ul');
+        triggerList.createEl('li', { text: t('triggerRibbon') });
+        triggerList.createEl('li', { text: t('triggerCommand') });
         // 立即复制文件树按钮
         new Setting(containerEl)
             .setName(t('copyNow'))
