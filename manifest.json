@@ -1,0 +1,12 @@
+{
+  "id": "obsidian-file-tree-generator",
+  "name": "File Tree Generator",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "Generate the file tree structure of your current vault and export it to a specified file in YAML or other formats.",
+  "helpUrl": "3295829485@qq.com",
+  "author": "Firedisposal",
+  "authorUrl": "",
+  "fundingUrl": "",
+  "isDesktopOnly": false
+}
