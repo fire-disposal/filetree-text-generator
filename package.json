@@ -1,7 +1,7 @@
 {
   "type": "module",
   "name": "filetree-text-generator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A plugin to generate file tree structure in YAML and other formats.",
   "main": "main.js",
   "scripts": {

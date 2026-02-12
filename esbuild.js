@@ -8,12 +8,13 @@ if you want to view the source, please visit the github repository of this plugi
 */
 `;
 
+const isProduction = process.argv[2] === "production";
 const outDir = "dist/filetree-text-generator";
 
 async function buildPlugin() {
-  await esbuild.build({
+  const ctx = await esbuild.context({
     banner: { js: banner },
-    entryPoints: ["main.ts"],
+    entryPoints: ["src/main.ts"],
     bundle: true,
     external: [
       "obsidian",
@@ -34,18 +35,32 @@ async function buildPlugin() {
     format: "cjs",
     target: "es2018",
     logLevel: "info",
-    sourcemap: false,
+    sourcemap: isProduction ? false : "inline",
     treeShaking: true,
+    minify: isProduction,
     outfile: `${outDir}/main.js`,
   });
 
   await mkdir(outDir, { recursive: true });
-  try {
-    await copyFile("manifest.json", `${outDir}/manifest.json`);
-  } catch {}
-  try {
-    await copyFile("styles.css", `${outDir}/styles.css`);
-  } catch {}
+
+  if (isProduction) {
+    await ctx.rebuild();
+    await ctx.dispose();
+  } else {
+    await ctx.watch();
+  }
+
+  // 复制静态资源
+  for (const file of ["manifest.json", "styles.css"]) {
+    try {
+      await copyFile(file, `${outDir}/${file}`);
+    } catch {
+      // 文件可能不存在，忽略
+    }
+  }
 }
 
-buildPlugin();
+buildPlugin().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

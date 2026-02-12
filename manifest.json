@@ -1,10 +1,9 @@
 {
   "id": "filetree-text-generator",
   "name": "Filetree Text Generator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minAppVersion": "0.15.0",
   "description": "Generate the file tree structure of your current vault and export it to a specified file in YAML or other formats.",
-  "helpUrl": "3295829485@qq.com",
   "author": "Firedisposal",
   "authorUrl": "https://github.com/fire-disposal/",
   "fundingUrl": "",
